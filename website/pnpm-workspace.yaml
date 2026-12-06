@@ -1,0 +1,5 @@
+# pnpm 11+ reads build-script approvals from here; the old
+# package.json "pnpm.onlyBuiltDependencies" field is no longer honored.
+allowBuilds:
+  esbuild: true
+  sharp: true

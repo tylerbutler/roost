@@ -74,7 +74,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
         for tool, version in (
             ("erlang", "27.2.1"), ("gleam", "1.16.0"),
             ("just", "1.38.0"), ("rebar", "3.26.0"),
-            ("node", "22"), ("pnpm", "10"),
+            ("node", "22"), ("pnpm", "12"),
         ):
             self.assertEqual(tools[tool], version)
         workflow = (WORKFLOWS / "ci.yml").read_text()
