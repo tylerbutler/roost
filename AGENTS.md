@@ -16,7 +16,7 @@ just docs          # gleam docs build
 just trellis-doctor # trellis doctor
 just test-release  # Offline release workflow checks
 just ci            # format-check, check, test, test-release, build-strict, trellis-doctor
-just main          # ci plus site-build
+just main          # ci plus site-test and site-build
 ```
 
 Run a single Unitest test:

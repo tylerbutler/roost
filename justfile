@@ -85,6 +85,10 @@ docs:
 site-reference: docs
     cd website && pnpm generate:reference
 
+# Test the website reference generator
+site-test:
+    cd website && pnpm test:reference
+
 # Build website
 site-build: site-reference
     cd website && pnpm build
@@ -125,4 +129,4 @@ ci: format-check check test test-release build-strict trellis-doctor
 alias pr := ci
 
 # Run extended checks for main branch
-main: ci site-build
+main: ci site-test site-build
