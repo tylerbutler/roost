@@ -58,3 +58,41 @@ jobs:
       - run: gleam test --target ${{ matrix.target }}
 
       - run: gleam build --target ${{ matrix.target }} --warnings-as-errors
+
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # ratchet:jdx/mise-action@v4
+        with:
+          install_args: erlang gleam rebar just node pnpm
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # ratchet:actions/cache@v6
+        with:
+          path: |
+            build/packages
+            ~/.cache/gleam
+          key: gleam-${{ runner.os }}-${{ hashFiles('gleam.toml', 'manifest.toml') }}
+          restore-keys: |
+            gleam-${{ runner.os }}-
+
+      - run: gleam deps download
+
+      - run: pnpm install --frozen-lockfile
+        working-directory: website
+
+      - run: just site-test
+
+      - run: just site-build
+
+      - name: Check generated reference is committed
+        run: |
+          stale="$(git status --porcelain -- website/src/pages/reference)"
+          if [ -n "$stale" ]; then
+            echo "$stale"
+            git diff -- website/src/pages/reference
+            echo "::error::Generated reference pages are stale. Run 'just site-reference' and commit the result."
+            exit 1
+          fi
