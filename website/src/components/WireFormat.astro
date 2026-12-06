@@ -63,13 +63,12 @@ const initialCell = initialFrame.cells[3];
       data-active-frame={initialFrame.id}
       data-active-slot={initialCell.i}
     >
-      <div class="presets" role="tablist" aria-label="Frame examples">
+      <div class="presets" role="group" aria-label="Frame examples">
         {frames.map((frame, index) => (
           <button
             class:list={['preset', index === 0 && 'is-active']}
             type="button"
-            role="tab"
-            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-pressed={index === 0 ? 'true' : 'false'}
             data-frame={frame.id}
           >
             <span>{frame.label}</span>
@@ -150,7 +149,7 @@ const initialCell = initialFrame.cells[3];
       presets.forEach((preset) => {
         const isActive = preset.dataset.frame === frame.id;
         preset.classList.toggle('is-active', isActive);
-        preset.setAttribute('aria-selected', String(isActive));
+        preset.setAttribute('aria-pressed', String(isActive));
       });
 
       slots.forEach((slot) => {
