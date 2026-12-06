@@ -102,7 +102,11 @@ referenceModules: ${JSON.stringify(sidebarModules)}
 function descriptionFromDocs(documentation, fallback) {
 	const text = normalizeDoc(documentation);
 	const firstLine = text.split("\n").find((line) => line.trim().length > 0);
-	return firstLine ? firstLine.replaceAll('"', '\\"') : fallback;
+	return firstLine ? firstLine.trim() : fallback;
+}
+
+function tableCell(value) {
+	return String(value).replaceAll("|", "\\|");
 }
 
 function normalizeDoc(documentation) {
@@ -220,8 +224,11 @@ function deprecationBlock(deprecation) {
 	}
 	const message = (deprecation.message || "").trim();
 	const body = message.length > 0 ? message : "This item has been deprecated.";
+	// Blank lines end the HTML block so the message is rendered as Markdown.
 	return `\n\n<aside class="reference-caution" aria-label="Deprecated">
+
 <strong>Deprecated.</strong> ${body}
+
 </aside>`;
 }
 
@@ -232,7 +239,7 @@ function renderIndex(packageInterface, modules, sidebarModules) {
 				moduleInterface.documentation,
 				`Reference for ${moduleName}.`,
 			);
-			return `| [${code(moduleName)}](/reference/${moduleSlug(moduleName)}/) | ${description} |`;
+			return `| [${code(moduleName)}](/reference/${moduleSlug(moduleName)}/) | ${tableCell(description)} |`;
 		})
 		.join("\n");
 

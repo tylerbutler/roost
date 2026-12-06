@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
 import { generateReference } from "./generate-reference.mjs";
 
-test("generates an index and module pages from package-interface.json", async () => {
-	const tempDir = await tempFixtureDir();
+test("generates an index and module pages from package-interface.json", async (t) => {
+	const tempDir = await tempFixtureDir(t);
 	const docsJsonPath = path.join(tempDir, "package-interface.json");
 	const outputDir = path.join(tempDir, "reference");
 
@@ -31,11 +31,34 @@ test("generates an index and module pages from package-interface.json", async ()
 	assert.match(modulePage, /pub const default_handler: fn\(String, #\(Int, String\)\) -> Bool/);
 	assert.match(modulePage, /## Functions\n\n### `old_use_box`/);
 	assert.match(modulePage, /pub fn use_box\(box: Box\(Int\)\) -> frame\.Incoming/);
-	assert.match(modulePage, /<strong>Deprecated\.<\/strong> Use `use_box` instead\./);
+	assert.match(
+		modulePage,
+		/<aside class="reference-caution" aria-label="Deprecated">\n\n<strong>Deprecated\.<\/strong> Use `use_box` instead\.\n\n<\/aside>/,
+	);
 });
 
-test("missing package-interface.json mentions gleam docs build", async () => {
-	const tempDir = await tempFixtureDir();
+test("escapes descriptions for YAML frontmatter and Markdown tables", async (t) => {
+	const tempDir = await tempFixtureDir(t);
+	const docsJsonPath = path.join(tempDir, "package-interface.json");
+	const outputDir = path.join(tempDir, "reference");
+	const fixture = packageInterfaceFixture();
+	fixture.modules["roost/extra"].documentation = 'Say "hi" | or bye.';
+
+	await writeFile(docsJsonPath, JSON.stringify(fixture));
+	await generateReference({ docsJsonPath, outputDir });
+
+	const index = await readFile(path.join(outputDir, "index.md"), "utf8");
+	assert.match(index, /\| \[`roost\/extra`\]\(\/reference\/roost-extra\/\) \| Say "hi" \\\| or bye\. \|\n/);
+
+	const modulePage = await readFile(path.join(outputDir, "roost-extra.md"), "utf8");
+	assert.ok(
+		modulePage.includes('description: "Say \\"hi\\" | or bye."\n'),
+		"frontmatter description should be escaped exactly once",
+	);
+});
+
+test("missing package-interface.json mentions gleam docs build", async (t) => {
+	const tempDir = await tempFixtureDir(t);
 	const docsJsonPath = path.join(tempDir, "missing.json");
 	const outputDir = path.join(tempDir, "reference");
 
@@ -45,10 +68,10 @@ test("missing package-interface.json mentions gleam docs build", async () => {
 	);
 });
 
-async function tempFixtureDir() {
-	return mkdir(path.join(os.tmpdir(), `roost-reference-${process.pid}-${Date.now()}`), {
-		recursive: true,
-	});
+async function tempFixtureDir(t) {
+	const dir = await mkdtemp(path.join(os.tmpdir(), "roost-reference-"));
+	t.after(() => rm(dir, { force: true, recursive: true }));
+	return dir;
 }
 
 function named(name, module = "gleam", parameters = []) {
