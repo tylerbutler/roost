@@ -36,7 +36,10 @@ The public API centers on:
 
 - `src/roost.gleam` is the root protocol facade for encoding outbound frames,
   decoding inbound frames, building heartbeat and reply frames, and checking
-  reserved Phoenix system events.
+  reserved Phoenix system events. It re-exports the reserved event constants
+  and aliases the protocol types; constructors still live in `roost/frame`
+  because Gleam cannot re-export them. Keep the facade in sync when adding
+  public functions, constants, or types to `roost/frame`.
 - `src/roost/frame.gleam` contains the Phoenix wire representation and codec for
   `[join_ref, ref, topic, event, payload]`, including `Incoming`,
   `DecodeError`, reply statuses, and reserved event constants.

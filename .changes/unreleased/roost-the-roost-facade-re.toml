@@ -1,0 +1,3 @@
+package = "roost"
+kind = "Added"
+body = "The roost facade re-exports the reserved event constants and aliases Frame, Payload, WireData, Direction, EncodeError, DecodeError, and ReplyStatus."

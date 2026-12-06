@@ -11,7 +11,129 @@ Phoenix channel wire protocol helpers for Gleam.
 
  This module is the public protocol facade. It forwards to `roost/frame`
  for text and binary frame encoding, decoding, heartbeat construction,
- reply handling, and reserved system-event checks.
+ reply handling, and reserved system-event checks, and re-exports the
+ reserved event constants and protocol types.
+
+ Gleam cannot re-export constructors: import `roost/frame` to build or
+ pattern match frames, payloads, wire data, directions, statuses, and
+ errors, for example `frame.Push(..)` or `frame.ClientToServer`.
+
+## Type aliases
+
+### `DecodeError`
+
+Errors emitted when decoding wire data. See `roost/frame.DecodeError`.
+
+```gleam
+pub type DecodeError = frame.DecodeError
+```
+
+### `Direction`
+
+The direction a frame travels over the socket. See
+ `roost/frame.Direction`.
+
+```gleam
+pub type Direction = frame.Direction
+```
+
+### `EncodeError`
+
+Errors emitted when encoding a frame. See `roost/frame.EncodeError`.
+
+```gleam
+pub type EncodeError = frame.EncodeError
+```
+
+### `Frame`
+
+A normalised Phoenix channel frame. See `roost/frame.Frame`.
+
+```gleam
+pub type Frame(a) = frame.Frame(a)
+```
+
+### `Payload`
+
+A frame payload. See `roost/frame.Payload`.
+
+```gleam
+pub type Payload(a) = frame.Payload(a)
+```
+
+### `ReplyStatus`
+
+Phoenix reply status. See `roost/frame.ReplyStatus`.
+
+```gleam
+pub type ReplyStatus = frame.ReplyStatus
+```
+
+### `WireData`
+
+Encoded text or binary wire data. See `roost/frame.WireData`.
+
+```gleam
+pub type WireData = frame.WireData
+```
+
+## Constants
+
+### `close_event`
+
+Phoenix channel close event.
+
+```gleam
+pub const close_event: String
+```
+
+### `error_event`
+
+Phoenix channel error event.
+
+```gleam
+pub const error_event: String
+```
+
+### `heartbeat_event`
+
+Phoenix heartbeat event.
+
+```gleam
+pub const heartbeat_event: String
+```
+
+### `heartbeat_topic`
+
+Phoenix heartbeat topic.
+
+```gleam
+pub const heartbeat_topic: String
+```
+
+### `join_event`
+
+Phoenix channel join event.
+
+```gleam
+pub const join_event: String
+```
+
+### `leave_event`
+
+Phoenix channel leave event.
+
+```gleam
+pub const leave_event: String
+```
+
+### `reply_event`
+
+Phoenix reply event.
+
+```gleam
+pub const reply_event: String
+```
 
 ## Functions
 

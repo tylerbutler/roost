@@ -2,13 +2,66 @@
 ////
 //// This module is the public protocol facade. It forwards to `roost/frame`
 //// for text and binary frame encoding, decoding, heartbeat construction,
-//// reply handling, and reserved system-event checks.
+//// reply handling, and reserved system-event checks, and re-exports the
+//// reserved event constants and protocol types.
+////
+//// Gleam cannot re-export constructors: import `roost/frame` to build or
+//// pattern match frames, payloads, wire data, directions, statuses, and
+//// errors, for example `frame.Push(..)` or `frame.ClientToServer`.
 
 import gleam/dynamic.{type Dynamic}
 import gleam/json
-import roost/frame.{
-  type DecodeError, type Direction, type EncodeError, type Frame, type WireData,
-}
+import roost/frame
+
+/// A normalised Phoenix channel frame. See `roost/frame.Frame`.
+pub type Frame(json) =
+  frame.Frame(json)
+
+/// A frame payload. See `roost/frame.Payload`.
+pub type Payload(json) =
+  frame.Payload(json)
+
+/// Encoded text or binary wire data. See `roost/frame.WireData`.
+pub type WireData =
+  frame.WireData
+
+/// The direction a frame travels over the socket. See
+/// `roost/frame.Direction`.
+pub type Direction =
+  frame.Direction
+
+/// Errors emitted when encoding a frame. See `roost/frame.EncodeError`.
+pub type EncodeError =
+  frame.EncodeError
+
+/// Errors emitted when decoding wire data. See `roost/frame.DecodeError`.
+pub type DecodeError =
+  frame.DecodeError
+
+/// Phoenix reply status. See `roost/frame.ReplyStatus`.
+pub type ReplyStatus =
+  frame.ReplyStatus
+
+/// Phoenix channel join event.
+pub const join_event = frame.join_event
+
+/// Phoenix channel leave event.
+pub const leave_event = frame.leave_event
+
+/// Phoenix reply event.
+pub const reply_event = frame.reply_event
+
+/// Phoenix channel error event.
+pub const error_event = frame.error_event
+
+/// Phoenix channel close event.
+pub const close_event = frame.close_event
+
+/// Phoenix heartbeat event.
+pub const heartbeat_event = frame.heartbeat_event
+
+/// Phoenix heartbeat topic.
+pub const heartbeat_topic = frame.heartbeat_topic
 
 /// Encode a Phoenix text or binary frame.
 pub fn encode(

@@ -320,3 +320,24 @@ fn decode_reason_matches(
     _, _ -> False
   }
 }
+
+pub fn roost_facade_reexports_reserved_event_constants_test() {
+  let assert True = roost.join_event == frame.join_event
+  let assert True = roost.leave_event == frame.leave_event
+  let assert True = roost.reply_event == frame.reply_event
+  let assert True = roost.error_event == frame.error_event
+  let assert True = roost.close_event == frame.close_event
+  let assert True = roost.heartbeat_event == frame.heartbeat_event
+  let assert True = roost.heartbeat_topic == frame.heartbeat_topic
+}
+
+pub fn roost_facade_aliases_protocol_types_test() {
+  let _: roost.Frame(json.Json) = roost.heartbeat("1")
+  let _: roost.Payload(json.Json) = frame.JsonPayload(json.object([]))
+  let _: roost.WireData = frame.TextData("[]")
+  let _: roost.Direction = frame.ClientToServer
+  let _: roost.EncodeError = frame.InvalidBinaryPayload
+  let _: roost.DecodeError = frame.InvalidJson("x")
+  let _: roost.ReplyStatus = frame.StatusOk
+  Nil
+}
