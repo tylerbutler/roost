@@ -1,5 +1,5 @@
 name = "roost"
-version = "0.1.0"
+version = "1.0.0"
 description = "Phoenix channel wire protocol helpers for Gleam"
 licences = ["MIT"]
 repository = { type = "github", user = "tylerbutler", repo = "roost" }
