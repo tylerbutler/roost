@@ -1,3 +1,0 @@
-package = "roost"
-kind = "Breaking"
-body = "matches_join_reply now takes the joined topic (topic:, join_ref:) and only matches replies on that topic, so refs that are unique per channel no longer mis-correlate replies."

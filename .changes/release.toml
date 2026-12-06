@@ -1,0 +1,72 @@
+schema = "trellis.release_intent/1"
+base = "main"
+branch = "release/pending"
+base_commit = "ed02f353169a3ef76bbf1592a9713ef0832ba482"
+
+[intent]
+bump = []
+set = []
+
+[packages.roost]
+path = "./gleam.toml"
+current = "0.1.0"
+next = "1.0.0"
+
+[inputs]
+".changes/unreleased/roost-matches-join-reply-now.toml" = "78468b42341b2effadb83146ff770dbeca293271"
+".changes/unreleased/roost-the-roost-facade-re.toml" = "b0dae6b7a8d001eaad177e595c7a56514fb9b575"
+"@release_config" = """
+members = ["."]
+
+[changelog]
+change_format = "#### {{ body }}"
+header_format = "# Changelog"
+kind_format = "### {{ kind }}"
+version_format = "## {{ version }} - {{ date }}"
+
+[[changelog.kinds]]
+bump = "major"
+label = "Breaking"
+
+[[changelog.kinds]]
+bump = "minor"
+label = "Added"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Changed"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Deprecated"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Fixed"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Performance"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Removed"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Dependencies"
+
+[[changelog.kinds]]
+bump = "patch"
+label = "Security"
+
+[publish]
+exact_tag_format = "v{version}"
+package_tags = ["exact"]
+
+[publish.lifecycle]
+default = "git_only"
+"""
+"gleam.toml" = "0e92e115345e3497d1f4202bab62188da728763a"
+"src/roost.gleam" = "bb9bc30af62a7c2c846e27687b83a5e381b57ced"
+"src/roost/frame.gleam" = "968321d138ee3e2f01e21edcd60137a589980a30"
