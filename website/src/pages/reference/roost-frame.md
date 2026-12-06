@@ -234,10 +234,16 @@ pub fn is_system_event(String) -> Bool
 
 Check whether a frame is the `phx_reply` for the given join.
 
+ True when the frame is a `Reply` on the joined `topic` whose `ref` matches
+ the `join_ref` the join was sent with (Phoenix clients send a join with
+ `ref` equal to `join_ref`). Checking the topic keeps replies from being
+ mis-correlated when refs are only unique per channel.
+
 ```gleam
 pub fn matches_join_reply(
   Frame(a),
-  String
+  topic: String,
+  join_ref: String
 ) -> Bool
 ```
 

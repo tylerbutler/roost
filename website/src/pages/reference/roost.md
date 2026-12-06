@@ -60,7 +60,8 @@ Check whether a frame is the `phx_reply` for the given join.
 ```gleam
 pub fn matches_join_reply(
   frame.Frame(a),
-  String
+  topic: String,
+  join_ref: String
 ) -> Bool
 ```
 

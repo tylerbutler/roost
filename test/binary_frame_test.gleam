@@ -229,7 +229,8 @@ pub fn decode_server_reply_test() {
     response: frame.BinaryPayload(<<101, 102, 103>>),
   ) = reply
 
-  let assert True = frame.matches_join_reply(reply, "123")
+  let assert True =
+    frame.matches_join_reply(reply, topic: "topic", join_ref: "123")
   let assert True = frame.reply_status(reply) == Ok(Nil)
 }
 

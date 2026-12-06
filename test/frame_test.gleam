@@ -203,8 +203,22 @@ pub fn reply_matches_join_ref_test() {
       ),
       direction: frame.ServerToClient,
     )
-  let assert True = frame.matches_join_reply(reply, "1")
-  let assert False = frame.matches_join_reply(reply, "2")
+  let assert True =
+    frame.matches_join_reply(reply, topic: "room:lobby", join_ref: "1")
+  let assert False =
+    frame.matches_join_reply(reply, topic: "room:lobby", join_ref: "2")
+}
+
+pub fn reply_matching_rejects_same_ref_on_another_topic_test() {
+  let assert Ok(reply) =
+    frame.decode(
+      frame.TextData(
+        "[\"1\",\"1\",\"room:other\",\"phx_reply\",{\"status\":\"ok\",\"response\":{}}]",
+      ),
+      direction: frame.ServerToClient,
+    )
+  let assert False =
+    frame.matches_join_reply(reply, topic: "room:lobby", join_ref: "1")
 }
 
 pub fn reply_matching_rejects_non_reply_frames_test() {
@@ -213,7 +227,8 @@ pub fn reply_matching_rejects_non_reply_frames_test() {
       frame.TextData("[\"1\",\"1\",\"room:lobby\",\"new_msg\",{}]"),
       direction: frame.ClientToServer,
     )
-  let assert False = frame.matches_join_reply(push, "1")
+  let assert False =
+    frame.matches_join_reply(push, topic: "room:lobby", join_ref: "1")
 }
 
 pub fn reply_status_returns_ok_for_successful_replies_test() {

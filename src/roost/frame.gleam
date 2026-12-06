@@ -192,9 +192,19 @@ pub fn heartbeat(ref: String) -> Frame(json.Json) {
 }
 
 /// Check whether a frame is the `phx_reply` for the given join.
-pub fn matches_join_reply(frame: Frame(a), join_ref: String) -> Bool {
+///
+/// True when the frame is a `Reply` on the joined `topic` whose `ref` matches
+/// the `join_ref` the join was sent with (Phoenix clients send a join with
+/// `ref` equal to `join_ref`). Checking the topic keeps replies from being
+/// mis-correlated when refs are only unique per channel.
+pub fn matches_join_reply(
+  frame: Frame(a),
+  topic topic: String,
+  join_ref join_ref: String,
+) -> Bool {
   case frame {
-    Reply(ref: ref, ..) -> ref == join_ref
+    Reply(ref:, topic: reply_topic, ..) ->
+      ref == join_ref && reply_topic == topic
     _ -> False
   }
 }

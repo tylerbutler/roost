@@ -37,8 +37,12 @@ pub fn is_system_event(event: String) -> Bool {
 }
 
 /// Check whether a frame is the `phx_reply` for the given join.
-pub fn matches_join_reply(incoming: Frame(a), join_ref: String) -> Bool {
-  frame.matches_join_reply(incoming, join_ref)
+pub fn matches_join_reply(
+  incoming: Frame(a),
+  topic topic: String,
+  join_ref join_ref: String,
+) -> Bool {
+  frame.matches_join_reply(incoming, topic:, join_ref:)
 }
 
 /// Interpret a Phoenix reply frame's status.
